@@ -1,0 +1,276 @@
+{
+  "name": "typestroke",
+  "displayName": "Typestroke",
+  "description": "Explosions, screen shake and combos while you type.",
+  "version": "1.0.0",
+  "publisher": "fayntek",
+  "author": {
+    "name": "Fayntek",
+    "url": "https://fayntek.com"
+  },
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "repository": {
+    "type": "git",
+      "url": "https://github.com/fayntek/typestroke.git"
+  },
+  "homepage": "https://fayntek.com",
+  "bugs": {
+    "url": "https://github.com/fayntek/typestroke/issues"
+  },
+  "galleryBanner": {
+    "color": "#171717",
+    "theme": "dark"
+  },
+  "keywords": [
+    "power-mode",
+    "typing",
+    "explosions",
+    "screen-shake",
+    "animation",
+    "visual-effects",
+    "combo",
+    "particles",
+    "typing-effects"
+  ],
+  "engines": {
+    "vscode": "^1.88.0"
+  },
+  "categories": [
+    "Themes",
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./src/extension.js",
+  "scripts": {
+    "package": "npx @vscode/vsce package"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "typestroke.enable",
+        "title": "Enable Typestroke",
+        "enablement": "!config.typestroke.enabled"
+      },
+      {
+        "command": "typestroke.disable",
+        "title": "Disable Typestroke",
+        "enablement": "config.typestroke.enabled"
+      }
+    ],
+    "configuration": [
+      {
+        "title": "General",
+        "order": 0,
+        "properties": {
+          "typestroke.enabled": {
+            "order": 0,
+            "default": true,
+            "type": "boolean",
+            "description": "Enable to activate TYPESTROKE"
+          },
+          "typestroke.presets": {
+            "order": 1,
+            "type": "string",
+            "enum": [
+              "lightning",
+              "colorburst",
+              "ed",
+              "particles",
+              "fireworks",
+              "flames",
+              "magic",
+              "simple-rift",
+              "exploding-rift"
+            ],
+            "default": "lightning",
+            "description": "Choose between different preset gifs to use when Typestroke is active"
+          }
+        }
+      },
+      {
+        "title": "Combo",
+        "order": 1,
+        "properties": {
+          "typestroke.combo.location": {
+            "order": 0,
+            "type": "string",
+            "default": "off",
+            "enum": [
+              "editor",
+              "statusbar",
+              "default",
+              "off"
+            ],
+            "enumDescriptions": [
+              "Show the combo in the editor. The true 'Typestroke' experience",
+              "Use the status bar. A more subdued experience.",
+              "Use the default value. May be overiddent by other settings.",
+              "Turn off the combo entirely."
+            ],
+            "description": "Control where all the combo information is visible."
+          },
+          "typestroke.combo.threshold": {
+            "default": 0,
+            "type": "number",
+            "description": "The combo number needed to activate TYPESTROKE and start shaking and exploding the screen! If the value is 0, TYPESTROKE will always be active."
+          },
+          "typestroke.combo.timeout": {
+            "default": 10,
+            "type": "number",
+            "description": "The number of seconds before the combo resets. If the value is 0, the timer will never reset."
+          },
+          "typestroke.combo.counterEnabled": {
+            "type": "string",
+            "default": "default",
+            "enum": [
+              "show",
+              "hide",
+              "default"
+            ],
+            "enumDescriptions": [
+              "Show the combo counter",
+              "Hide the combo counter",
+              "Use the default value. May be overridden by other settings."
+            ],
+            "description": "Control whether the combo counter is visible."
+          },
+          "typestroke.combo.counterSize": {
+            "type": "number",
+            "default": 3,
+            "minimum": 0,
+            "description": "Control the size of the Combo Meter text"
+          },
+          "typestroke.combo.timerEnabled": {
+            "type": "string",
+            "default": "default",
+            "enum": [
+              "show",
+              "hide",
+              "default"
+            ],
+            "enumDescriptions": [
+              "Show the combo timer",
+              "Hide the combo timer",
+              "Use the default value. May be overridden by other settings."
+            ],
+            "description": "Control whether the combo timer is visible."
+          }
+        }
+      },
+      {
+        "title": "Shake",
+        "order": 2,
+        "properties": {
+          "typestroke.shake.enabled": {
+            "order": 0,
+            "type": "boolean",
+            "default": true,
+            "description": "Set to false to disable shaking while typing"
+          },
+          "typestroke.shake.intensity": {
+            "type": "number",
+            "default": 3,
+            "description": "The intensity with which the screen shakes"
+          }
+        }
+      },
+      {
+        "title": "Explosions",
+        "order": 3,
+        "properties": {
+          "typestroke.explosions.enabled": {
+            "order": 0,
+            "type": "boolean",
+            "default": true,
+            "description": "Set to false to disable explosions while typing"
+          },
+          "typestroke.explosions.maxExplosions": {
+            "type": "number",
+            "default": 1,
+            "description": "The maximum number of simultaneous explosions"
+          },
+          "typestroke.explosions.sizeMultiplier": {
+            "type": "number",
+            "default": 1,
+            "minimum": 0.1,
+            "description": "Scales the preset's explosion size. 1 keeps the original size."
+          },
+          "typestroke.explosions.frequency": {
+            "type": "number",
+            "default": 2,
+            "description": "The number of key strokes needed to trigger an explosion. 2 means every second keystroke will explode, 1 means every key stroke."
+          },
+          "typestroke.explosions.offset": {
+            "type": "number",
+            "default": 0.35,
+            "description": "The vertical offset of the explosions. Increasing it will move the explosions up, decreasing it will move them down."
+          },
+          "typestroke.explosions.customExplosions": {
+            "order": 16,
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": [],
+            "markdownDescription": "This value will go into the 'url()' part of a background image. It should be a base64 encoded gif or **https** URL _without_ quotes."
+          },
+          "typestroke.explosions.backgroundMode": {
+            "type": "string",
+            "default": "mask",
+            "enum": [
+              "mask",
+              "image"
+            ],
+            "enumDescriptions": [
+              "Uses the gifs as a mask to let the background color come through (similar to Atom Power Mode)",
+              "Display the actual gif."
+            ],
+            "description": "Affects the css properties used to display the gif."
+          },
+          "typestroke.explosions.gifMode": {
+            "type": "string",
+            "default": "continue",
+            "enum": [
+              "continue",
+              "restart"
+            ],
+            "enumDescriptions": [
+              "Resume playing it from its previous point",
+              "Restart the gif each time it is shown. This is useful when you have multiple visible gifs, but may reduce performance"
+            ],
+            "description": "Control the 'playback' mode of the gifs."
+          },
+          "typestroke.explosions.explosionOrder": {
+            "description": "Determines how the explosions are cycled. 'random' (default) picks from the list randomly. 'sequential' goes through the list in order, and a number will select the explosion at that (zero based)index in the list",
+            "oneOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "random",
+                  "sequential"
+                ]
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "default": "random"
+          },
+          "typestroke.explosions.duration": {
+            "description": "Determines how long an explosion lasts (in milliseconds). Set to 0 for it to last forever.",
+            "type": "number",
+            "default": 1000
+          },
+          "typestroke.explosions.customCss": {
+            "description": "Set custom CSS that will apply to the explosion element.",
+            "type": "object",
+            "default": {}
+          }
+        }
+      }
+    ]
+  }
+}

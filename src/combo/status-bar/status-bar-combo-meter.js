@@ -1,0 +1,56 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.StatusBarComboMeter = void 0;
+const vscode = require("vscode");
+class StatusBarComboMeter {
+    constructor() {
+        this.dispose = () => {
+            if (!this.statusBarItem) {
+                return;
+            }
+            this.statusBarItem.dispose();
+            this.statusBarItem = null;
+        };
+        this.onTypestrokeStart = (combo) => {
+        };
+        this.onTypestrokeStop = (combo) => {
+        };
+        this.onComboStart = (combo) => {
+            this.updateStatusBar(combo);
+        };
+        this.onComboStop = (combo) => {
+            this.updateStatusBar(combo);
+        };
+        this.onDidChangeTextDocument = (data, event) => {
+            this.updateStatusBar(data.currentCombo, data.isTypestrokeActive);
+        };
+        this.onDidChangeConfiguration = (config) => {
+            var _a;
+            if (((_a = this.config) === null || _a === void 0 ? void 0 : _a.enableComboCounter) === config.enableComboCounter) {
+                return;
+            }
+            this.config = config;
+            if (this.config.enableComboCounter) {
+                this.activate();
+            }
+            else {
+                this.dispose();
+            }
+        };
+        this.activate = () => {
+            if (this.statusBarItem) {
+                return;
+            }
+            this.statusBarItem = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left);
+            this.statusBarItem.show();
+        };
+        this.updateStatusBar = (combo, typestroke) => {
+            if (!this.statusBarItem) {
+                return;
+            }
+            const prefix = typestroke ? 'TYPESTROKE!!! ' : '';
+            this.statusBarItem.text = `${prefix}Combo: ${combo}`;
+        };
+    }
+}
+exports.StatusBarComboMeter = StatusBarComboMeter;
